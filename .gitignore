@@ -1,0 +1,222 @@
+# cadaster-ghost/.gitignore
+# started from the cookiecutter-gis template but it was missing like half the stuff we need
+# — last big cleanup was sometime in april, around when Priya quit
+
+# =====================
+# Python garbage
+# =====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+parts/
+var/
+sdist/
+wheels/
+*.whl
+pip-wheel-metadata/
+MANIFEST
+.Python
+.pytype/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# virtualenvs — don't commit these again Marcus
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+cadenv/
+ghost_env/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# jupyter stuff — Rodrigo keeps committing these, please no
+.ipynb_checkpoints/
+*.ipynb
+
+# =====================
+# GIS scratch / output
+# =====================
+
+# GDAL/OGR intermediate files — do not add these, the county shapefiles are 4GB+
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.qpj
+*.sbn
+*.sbx
+*.fbn
+*.fbx
+*.ain
+*.aih
+*.atx
+*.ixs
+*.mxs
+*.ovr
+*.aux
+*.adf
+*.aux.xml
+*.tfw
+*.jgw
+*.pgw
+*.wld
+
+# QGIS project files with local paths (useless to anyone else)
+*.qgs~
+*.qgz
+*.bak
+qgis_scratch/
+qgis_exports/
+
+# rasters, DEMs, whatever
+# NB: actual input rasters go in /data/raw/ which is on the NAS anyway
+*.tif
+*.tiff
+*.img
+*.vrt
+*.nc
+*.hdf
+*.hdf5
+*.h5
+
+# PostGIS dump files — these are huge and Damian keeps forgetting
+*.dump
+*.sql.gz
+pg_scratch/
+
+# GeoJSON output (we regenerate these, don't bloat the repo)
+# TODO: maybe we should version the "final" ones? ask someone eventually
+scratch_geojson/
+tmp_vectors/
+output_geojson/
+
+# =====================
+# Scanned image cache / OCR pipeline junk
+# =====================
+
+# raw scan inputs — too big, stored on S3 (see docs/storage.md which doesn't exist yet)
+scans/raw/
+scans/incoming/
+*.pdf
+*.tif
+*.png
+*.jpg
+*.jpeg
+
+# but we DO want to keep the tiny test fixtures
+!tests/fixtures/*.png
+!tests/fixtures/*.jpg
+!tests/fixtures/*.tif
+
+# tesseract / kraken OCR artifacts
+ocr_cache/
+ocr_output/
+*.tsv
+*.hocr
+*.alto
+*.pagexml
+tessdata_best/   # не коммитим модели — 1.2GB это много
+
+# georeferencing control point files (per-scan, not portable)
+*.points
+*.gcps
+gcps_scratch/
+
+# polygon detection model checkpoints — way too big
+# TICKET: CG-114 — need LFS or just don't bother
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.h5
+model_weights/
+
+# =====================
+# Secrets / config — don't even joke about committing these
+# =====================
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.json
+local_config.py
+config_local.ini
+*.pem
+*.key
+*.p12
+# 저도 몰라요 왜 이게 생기는데 그냥 무시합니다
+google_credentials*.json
+aws_credentials
+.aws/
+
+# =====================
+# Editor / OS noise
+# =====================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# =====================
+# Misc project stuff
+# =====================
+
+# county data downloads (licensed, also huge, also already on the NAS)
+data/county_downloads/
+data/raw/
+data/scratch/
+
+# flask / fastapi sessions
+flask_session/
+instance/
+
+# logs — I keep forgetting this one
+logs/
+*.log
+*.log.*
+
+# profiling output
+*.prof
+profile_output/
+
+# temp stuff I leave everywhere, sorry
+tmp/
+temp/
+scratch/
+SCRATCH/
+*.tmp
+*.temp
+nohup.out
